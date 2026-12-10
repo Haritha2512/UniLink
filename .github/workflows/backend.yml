@@ -1,3 +1,4 @@
+
 name: Backend CI/CD Pipeline
 
 on:
@@ -51,7 +52,7 @@ jobs:
           cd backend
           flake8 app --count --select=E9,F63,F7,F82 --show-source --statistics
 
-      - name: Run Pytest Suite
+      -       - name: Run Pytest Suite and Generate Excel Report
         env:
           DATABASE_URL: postgresql+asyncpg://unilink_user:test_password@localhost:5432/unilink_test
           REDIS_URL: redis://localhost:6379/0
@@ -59,4 +60,21 @@ jobs:
           ENVIRONMENT: testing
         run: |
           cd backend
-          pytest -v --cov=app tests/
+          mkdir -p reports
+          pytest -v --cov=app tests/ --excel-report=reports/unilink_backend_report.xlsx
+
+      - name: Upload Backend Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unilink-backend-excel-report
+          path: backend/reports/unilink_backend_report.xlsx
+          if-no-files-found: warn
+
+      - name: Upload Backend Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unilink-backend-excel-report
+          path: backend/reports/unilink_backend_report.xlsx
+          if-no-files-found: warn

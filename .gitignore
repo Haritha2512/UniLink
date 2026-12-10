@@ -38,3 +38,9 @@ reset_user_password.py
 set_saveetha_password.py
 test_login.ps1
 test_e2e_apis.py
+# Temporary debugging scripts
+backend/check_db.py
+backend/list_users.py
+
+# Generated test reports
+backend/reports/
