@@ -6,10 +6,12 @@ on:
     branches: [ main, master ]
     paths:
       - 'backend/**'
+      - '.github/workflows/backend.yml'
   pull_request:
     branches: [ main, master ]
     paths:
       - 'backend/**'
+      - '.github/workflows/backend.yml'
 
 jobs:
   test:
