@@ -1,0 +1,6 @@
+@echo off
+echo Setting up ADB reverse port forwarding...
+"%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" reverse tcp:8000 tcp:8000
+
+echo Starting FastAPI server...
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000

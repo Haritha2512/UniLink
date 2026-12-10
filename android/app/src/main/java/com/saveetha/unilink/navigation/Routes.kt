@@ -1,0 +1,30 @@
+package com.saveetha.unilink.navigation
+
+object Routes {
+    const val SPLASH             = "splash"
+    const val LOGIN              = "login"
+    const val REGISTER           = "register"
+    const val VERIFY_OTP         = "verify_otp/{email}"
+    const val DASHBOARD          = "dashboard"
+    const val PROFILE            = "profile"
+    const val PROFILE_SETUP      = "profile_setup"
+    const val PARTNERS           = "partners"
+    const val CONNECTIONS        = "connections"
+    const val GROUPS             = "groups"
+    const val GROUP_DETAIL       = "group_detail/{id}"
+    const val EVENTS             = "events"
+    const val EVENT_DETAIL       = "event_detail/{id}"
+    const val MY_EVENTS          = "my_events"
+    const val MARKETPLACE        = "marketplace"
+    const val MARKETPLACE_DETAIL = "marketplace_detail/{id}"
+    const val MY_LISTINGS        = "my_listings"
+    const val MESSAGES           = "messages"
+    const val CHAT_CONVERSATION  = "chat_conversation/{id}"
+    const val NOTIFICATIONS      = "notifications"
+
+    fun verifyOtp(email: String) = "verify_otp/$email"
+    fun groupDetail(id: String) = "group_detail/$id"
+    fun eventDetail(id: String) = "event_detail/$id"
+    fun marketplaceDetail(id: String) = "marketplace_detail/$id"
+    fun chatConversation(id: String) = "chat_conversation/$id"
+}

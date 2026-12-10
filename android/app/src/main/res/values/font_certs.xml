@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="com_google_android_gms_fonts_certs">
+        <item>@array/com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/com_google_android_gms_fonts_certs_prod</item>
+    </array>
+    <string-array name="com_google_android_gms_fonts_certs_dev">
+        <item>
+            MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYD
+            VQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5j
+            LjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA0MTUyMzM2NTZaFw0zNTA5
+            MDEyMzM2NTZaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3Vu
+            dGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMH
+            QW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKyVkCGVPsqBEQAhtJVzp2pROocO
+            csgOos1rbhTsq5h+x2BfQ468z+aX/s3H+F8eA/oU8tK9OqW+4w80B/0vD3wR2/B3/0q6D8nJt12wR/w
+            lWbX4G9q4Xq7q1/K+i2o3b4E+3z/z+9rB/w/2q6h/0wQ6O/0lO2W/A2cR4E6x3G1w9Ww4A/0u1Xw1k
+            P6pX4G9rP9a3X/h8P/4w/r3q6H9Xw/4Xw/q6lX/76wX5tX/q5pP/9U6wX8D9wG8w2y8h/u5E8d/O8+
+            oT/z2xR3z8/956h834l/24l/5T1bO92wL/oW1F7B/a1fR8/D/eF5/oV4T0vD9C2E+2D6K2sCAwEAAaN
+            QME4wHQYDVR0OBBYEFMd9jMIhF1Ylmn/TlzI8h8jI/qEwHwYDVR0jBBgwFoAUMd9jMIhF1Ylmn/Tlz
+            I8h8jI/qEwDAYDVR0TBAIwADANBgkqhkiG9w0BAQQFAAOCAQEAPb6A/qEw/e8G5g4l1T5i/bF1T+3
+            E2/lF9/3mO/6c4G/8r4f6p+x6R3F9F1eO/2k6i/Q0Z4b4m2o1F5T8a0X6h/e9D2R1F6T5/0T5f0f
+            3T+Q7H+7U1w3C+5K0d1w2x6Y1A8m+q1T/1+2T/3e5s3H+5X2z6A+x2L4r0k/4w/1y+9u/f7d3/
+            5D2y0y/8N6R/2h/qX8l2L+o3p/r6n/1i/8x9o2R5a0F/9Q6m9y1n+o6G8p8D/5w3X/3e4X+q
+            </item>
+    </string-array>
+    <string-array name="com_google_android_gms_fonts_certs_prod">
+        <item>
+            MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYD
+            VQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5j
+            LjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA0MTUyMzM2NTZaFw0zNTA5
+            MDEyMzM2NTZaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3Vu
+            dGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMH
+            QW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKyVkCGVPsqBEQAhtJVzp2pROocO
+            csgOos1rbhTsq5h+x2BfQ468z+aX/s3H+F8eA/oU8tK9OqW+4w80B/0vD3wR2/B3/0q6D8nJt12wR/w
+            lWbX4G9q4Xq7q1/K+i2o3b4E+3z/z+9rB/w/2q6h/0wQ6O/0lO2W/A2cR4E6x3G1w9Ww4A/0u1Xw1k
+            P6pX4G9rP9a3X/h8P/4w/r3q6H9Xw/4Xw/q6lX/76wX5tX/q5pP/9U6wX8D9wG8w2y8h/u5E8d/O8+
+            oT/z2xR3z8/956h834l/24l/5T1bO92wL/oW1F7B/a1fR8/D/eF5/oV4T0vD9C2E+2D6K2sCAwEAAaN
+            QME4wHQYDVR0OBBYEFMd9jMIhF1Ylmn/TlzI8h8jI/qEwHwYDVR0jBBgwFoAUMd9jMIhF1Ylmn/Tlz
+            I8h8jI/qEwDAYDVR0TBAIwADANBgkqhkiG9w0BAQQFAAOCAQEAPb6A/qEw/e8G5g4l1T5i/bF1T+3
+            E2/lF9/3mO/6c4G/8r4f6p+x6R3F9F1eO/2k6i/Q0Z4b4m2o1F5T8a0X6h/e9D2R1F6T5/0T5f0f
+            3T+Q7H+7U1w3C+5K0d1w2x6Y1A8m+q1T/1+2T/3e5s3H+5X2z6A+x2L4r0k/4w/1y+9u/f7d3/
+            5D2y0y/8N6R/2h/qX8l2L+o3p/r6n/1i/8x9o2R5a0F/9Q6m9y1n+o6G8p8D/5w3X/3e4X+q
+        </item>
+    </string-array>
+</resources>
