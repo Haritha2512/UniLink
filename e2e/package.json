@@ -3,8 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:web": "node --test web-tests/*.test.js",
-    "test:android": "node --test android-tests/*.test.js",
+    "test:web": "node --test web-tests/smoke.test.js",
+    "test:web:500": "node --test web-tests/selenium_500.test.js",
+    "test:android": "node --test android-tests/smoke.test.js",
+    "test:android:500": "node --test android-tests/appium_500.test.js",
     "test:all": "npm run test:web && npm run test:android"
   },
   "dependencies": {

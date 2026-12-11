@@ -10,7 +10,9 @@ export async function createBrowser() {
   fs.mkdirSync(screenshotsDir, { recursive: true });
   const options = new chrome.Options();
   options.addArguments("--window-size=1440,1000");
-  if (process.env.HEADLESS === "1") options.addArguments("--headless=new");
+  if (process.env.HEADLESS === "1" || process.platform === "linux") {
+    options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu");
+  }
   return new Builder().forBrowser("chrome").setChromeOptions(options).build();
 }
 

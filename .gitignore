@@ -1,4 +1,4 @@
-﻿.env
+.env
 .env.*
 !.env.example
 **/.env
@@ -44,3 +44,7 @@ backend/list_users.py
 
 # Generated test reports
 backend/reports/
+e2e/reports/
+reports/
+test_suites/reports/
+E2E_Master_Report.xlsx

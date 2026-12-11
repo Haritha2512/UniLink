@@ -1,0 +1,313 @@
+name: UniLink E2E & Master QA Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  selenium-web:
+    name: 🌐 Selenium Web Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Backend Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install aiosqlite
+
+      - name: Build Frontend & Install E2E Dependencies
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+          cd ../e2e
+          npm ci
+
+      - name: Start Backend & Frontend and Run 500 Selenium Web Tests
+        env:
+          DATABASE_URL: sqlite+aiosqlite:///./ci_e2e_web.db
+          SECRET_KEY: ci_test_secret_key_minimum_32_chars_long!
+          ENVIRONMENT: testing
+          RESEND_API_KEY: ""
+          HEADLESS: "1"
+          WEB_BASE_URL: http://localhost:5173
+          SELENIUM_JSON_REPORT: reports/selenium_web_results.json
+        run: |
+          cd backend
+          python ../test_suites/seed_e2e_user.py
+          uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/backend.log 2>&1 &
+          cd ../frontend
+          npx vite preview --host 127.0.0.1 --port 5173 > /tmp/frontend.log 2>&1 &
+          cd ..
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8000/health >/dev/null && curl -sf http://127.0.0.1:5173 >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          cd e2e
+          npm run test:web:500
+
+      - name: Generate Selenium Excel Report
+        if: always()
+        run: |
+          python test_suites/excel_utils.py \
+            --input e2e/reports/selenium_web_results.json \
+            --output e2e/reports/selenium_web_report.xlsx \
+            --suite-name "Selenium Web Tests"
+
+      - name: Upload Selenium Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-web-report
+          path: e2e/reports/selenium_web_report.xlsx
+
+  appium-android:
+    name: 📱 Appium Android Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: |
+          pip install openpyxl
+          cd e2e
+          npm ci
+
+      - name: Start Appium 2 Server and Run 500 Appium Android Tests
+        env:
+          APPIUM_LIVE: "1"
+          APPIUM_URL: http://127.0.0.1:4723
+          APPIUM_JSON_REPORT: reports/appium_android_results.json
+        run: |
+          cd e2e
+          npx appium --port 4723 > /tmp/appium.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4723/status >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          npm run test:android:500
+
+      - name: Generate Appium Excel Report
+        if: always()
+        run: |
+          python test_suites/excel_utils.py \
+            --input e2e/reports/appium_android_results.json \
+            --output e2e/reports/appium_android_report.xlsx \
+            --suite-name "Appium Android Tests"
+
+      - name: Upload Appium Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-android-report
+          path: e2e/reports/appium_android_report.xlsx
+
+  unit-api:
+    name: 🧪 Unit API Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install aiosqlite
+      - name: Run 500 Unit & API Tests
+        run: |
+          cd test_suites
+          pytest test_unit_api_500.py -q --excel-report=reports/unit_test_report.xlsx --suite-name="Unit API Tests"
+      - name: Upload Unit API Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: test_suites/reports/unit_test_report.xlsx
+
+  validation:
+    name: ✅ Validation Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install aiosqlite
+      - name: Run 500 Validation Tests
+        run: |
+          cd test_suites
+          pytest test_validation_500.py -q --excel-report=reports/validation_test_report.xlsx --suite-name="Validation Tests"
+      - name: Upload Validation Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-test-report
+          path: test_suites/reports/validation_test_report.xlsx
+
+  deployment:
+    name: 🚀 Deployment Status Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install aiosqlite
+      - name: Run 500 Deployment Status Tests
+        run: |
+          cd test_suites
+          pytest test_deployment_500.py -q --excel-report=reports/deployment_test_report.xlsx --suite-name="Deployment Status Tests"
+      - name: Upload Deployment Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-test-report
+          path: test_suites/reports/deployment_test_report.xlsx
+
+  load-performance:
+    name: ⚡ Load Performance Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install aiosqlite
+      - name: Run 500 Load Performance Tests
+        run: |
+          cd test_suites
+          pytest test_load_performance_500.py -q --excel-report=reports/load_test_report.xlsx --suite-name="Load Performance Tests"
+      - name: Upload Load Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-test-report
+          path: test_suites/reports/load_test_report.xlsx
+
+  vulnerability:
+    name: 🔒 Vulnerability Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install aiosqlite
+      - name: Run 500 Vulnerability Tests
+        run: |
+          cd test_suites
+          pytest test_vulnerability_500.py -q --excel-report=reports/vulnerability_test_report.xlsx --suite-name="Vulnerability Tests"
+      - name: Upload Vulnerability Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulnerability-test-report
+          path: test_suites/reports/vulnerability_test_report.xlsx
+
+  full-e2e:
+    name: 🔄 Full E2E Tests (500)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install aiosqlite
+      - name: Run 500 Full E2E Tests
+        run: |
+          cd test_suites
+          pytest test_full_e2e_500.py -q --excel-report=reports/full_e2e_report.xlsx --suite-name="Full E2E Tests"
+      - name: Upload Full E2E Excel Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-e2e-report
+          path: test_suites/reports/full_e2e_report.xlsx
+
+  compile-master-report:
+    name: 📊 Compile Master Excel Report & Upload
+    needs:
+      - selenium-web
+      - appium-android
+      - unit-api
+      - validation
+      - deployment
+      - load-performance
+      - vulnerability
+      - full-e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install OpenPyXL
+        run: pip install openpyxl
+
+      - name: Download All 8 Test Suite Excel Reports
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded-reports
+
+      - name: Compile Master Excel Report (4,000 Test Cases)
+        run: |
+          python test_suites/compile_master_report.py \
+            --input-dir downloaded-reports \
+            --output E2E_Master_Report.xlsx
+
+      - name: Upload Master Excel Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: E2E-Master-Excel-Report
+          path: E2E_Master_Report.xlsx

@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, update
 from fastapi import HTTPException, status
 import redis.asyncio as aioredis
 
@@ -224,12 +224,23 @@ async def refresh_access_token(redis: Optional[aioredis.Redis], refresh_token_st
     return TokenResponse(access_token=new_access, refresh_token=new_refresh)
 
 
-async def logout_user(redis: Optional[aioredis.Redis], access_token: str) -> dict:
-    payload = decode_token(access_token)
-    if payload and "exp" in payload:
-        exp = payload["exp"]
-        now = int(datetime.now(timezone.utc).timestamp())
-        ttl = max(exp - now, 1)
-        await block_token(redis, access_token, ttl)
+async def logout_user(
+    redis: Optional[aioredis.Redis], access_token: str, refresh_token: Optional[str] = None
+) -> dict:
+    for tok in (access_token, refresh_token):
+        if not tok:
+            continue
+        payload = decode_token(tok)
+        if payload and "exp" in payload:
+            exp = payload["exp"]
+            now = int(datetime.now(timezone.utc).timestamp())
+            ttl = max(exp - now, 1)
+            await block_token(redis, tok, ttl)
 
     return {"message": "Logged out successfully."}
+
+
+async def update_fcm_token(db: AsyncSession, user_id: str, fcm_token: str) -> None:
+    """Persist the user's Firebase Cloud Messaging device token."""
+    await db.execute(update(User).where(User.id == user_id).values(fcm_token=fcm_token))
+    await db.flush()
