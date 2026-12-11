@@ -8,7 +8,7 @@ import pytest
 
 from app.core.config import settings
 from app.db.database import Base
-from app.main import app
+from app.main import app, uploads_dir
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BACKEND_DIR = REPO_ROOT / "backend"
@@ -129,7 +129,7 @@ _UPLOAD_SUBDIRS = ["avatars", "resources", "banners", "marketplace", "chat"]
 @pytest.mark.parametrize("idx", range(40))
 def test_deploy_static_mount_and_upload_dirs(idx: int):
     sub = _UPLOAD_SUBDIRS[idx % len(_UPLOAD_SUBDIRS)]
-    upload_path = BACKEND_DIR / "uploads" / sub
+    upload_path = Path(uploads_dir) / sub
     assert upload_path.exists() and upload_path.is_dir()
     route_names = {r.name for r in app.routes}
     assert "static" in route_names

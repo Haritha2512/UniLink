@@ -47,4 +47,5 @@ backend/reports/
 e2e/reports/
 reports/
 test_suites/reports/
+test_suites/uploads/
 E2E_Master_Report.xlsx
